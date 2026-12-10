@@ -46,6 +46,7 @@
           'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 
   --gutter: 20px;
+  --topbar-h: 58px;   /* 상단 바 높이 — 갤러리 탭의 sticky 위치와 짝 */
   --maxw: 1140px;
   --radius: 16px;
 }
@@ -101,7 +102,7 @@ a { color: var(--key-ink); }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 
-:where(a, button, input, summary):focus-visible {
+:where(a, button, input, summary, [role="button"]):focus-visible {
   outline: 3px solid var(--key);
   outline-offset: 3px;
   border-radius: 6px;
@@ -133,7 +134,7 @@ a { color: var(--key-ink); }
 }
 .topbar .wrap {
   display: flex; align-items: center; gap: 14px;
-  height: 58px;
+  height: var(--topbar-h);
 }
 .topbar-title {
   font-weight: 800; font-size: 15px; letter-spacing: -.02em;
@@ -318,7 +319,7 @@ section.band.alt { background: var(--surface-2); border-block: 1px solid var(--r
    ============================================================ */
 
 .tabs {
-  position: sticky; top: 58px; z-index: 40;
+  position: sticky; top: var(--topbar-h); z-index: 40;
   display: flex; gap: 7px; overflow-x: auto; padding: 12px 0;
   margin-bottom: 20px; background: var(--paper);
   scrollbar-width: none; -ms-overflow-style: none;
@@ -570,7 +571,70 @@ footer.foot .fine {
   .jcard:hover, .thumb:hover img, .dl:hover { transform: none; }
 }
 </style>
-<style>@font-face{font-family:PublicPretendard;src:url('assets/fonts/Pretendard-Regular.otf');font-weight:400;font-display:swap}@font-face{font-family:PublicPretendard;src:url('assets/fonts/Pretendard-Bold.otf');font-weight:700;font-display:swap}@font-face{font-family:PublicPretendard;src:url('assets/fonts/Pretendard-ExtraBold.otf');font-weight:800;font-display:swap}:root{--font:PublicPretendard,'Malgun Gothic',sans-serif;--magenta:#A12A66;--ink-3:#68616E}.tabs{flex-wrap:wrap;overflow:visible}.tab{max-width:100%;white-space:normal}.topbar-nav{flex-wrap:wrap}.topbar-title{min-width:0}.journey{grid-template-columns:repeat(3,minmax(0,1fr))}.jcard{min-width:0}.lb{grid-template-columns:minmax(0,1fr)}.lb-top,.lb-stage{min-width:0}.lb-nav{background:#342749;color:white;border:2px solid white}.lb-nav:hover{background:#594476}.lb-nav[disabled]{opacity:.55}.research-callout{padding:24px;border-radius:16px;background:var(--lav-soft);margin-top:24px}.research-callout a{font-weight:700;color:var(--key)}.refs{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.ref{background:white;padding:24px;border-radius:16px;border:1px solid var(--rule);min-width:0}.ref h3{font-size:19px;line-height:1.5;overflow-wrap:anywhere}.ref p{margin-top:10px;font-size:15px}.ref .use{color:var(--magenta);font-weight:700}.ref a{color:var(--key);overflow-wrap:anywhere}.research-title{font-size:clamp(30px,5vw,48px);line-height:1.25}.research-intro{margin:24px 0;max-width:780px}.reader-link{display:block;margin-top:12px}@media(max-width:760px){.journey,.refs{grid-template-columns:minmax(0,1fr)}.topbar-title{font-size:13px}.topbar-nav{gap:10px}.topbar-nav a{font-size:13px}.qr-btn{font-size:12px;padding:8px}.ref{padding:20px}}@media print{.thumb .cap{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}}</style></head>
+<style>@font-face{font-family:PublicPretendard;src:url('assets/fonts/Pretendard-Regular.otf');font-weight:400;font-display:swap}@font-face{font-family:PublicPretendard;src:url('assets/fonts/Pretendard-Bold.otf');font-weight:700;font-display:swap}@font-face{font-family:PublicPretendard;src:url('assets/fonts/Pretendard-ExtraBold.otf');font-weight:800;font-display:swap}:root{--font:PublicPretendard,'Malgun Gothic',sans-serif;--magenta:#A12A66;--ink-3:#68616E}.tabs{flex-wrap:wrap;overflow:visible}.tab{max-width:100%;white-space:normal}.topbar-nav{flex-wrap:wrap}.topbar-title{min-width:0}.journey{grid-template-columns:repeat(3,minmax(0,1fr))}.jcard{min-width:0}.lb{grid-template-columns:minmax(0,1fr)}.lb-top,.lb-stage{min-width:0}.lb-nav{background:#342749;color:white;border:2px solid white}.lb-nav:hover{background:#594476}.lb-nav[disabled]{opacity:.55}.research-callout{padding:24px;border-radius:16px;background:var(--lav-soft);margin-top:24px}.research-callout a{font-weight:700;color:var(--key)}.refs{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.ref{background:white;padding:24px;border-radius:16px;border:1px solid var(--rule);min-width:0}.ref h3{font-size:19px;line-height:1.5;overflow-wrap:anywhere}.ref p{margin-top:10px;font-size:15px}.ref .use{color:var(--magenta);font-weight:700}.ref a{color:var(--key);overflow-wrap:anywhere}.research-title{font-size:clamp(30px,5vw,48px);line-height:1.25}.research-intro{margin:24px 0;max-width:780px}.reader-link{display:block;margin-top:12px}@media(max-width:760px){.journey,.refs{grid-template-columns:minmax(0,1fr)}.topbar-title{font-size:13px}.topbar-nav{gap:10px}.topbar-nav a{font-size:13px}.qr-btn{font-size:12px;padding:8px}.ref{padding:20px}}@media print{.thumb .cap{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}}</style>
+<style>
+/* ============================================================
+   11. UX 보강 — 결과 안내·빈 상태, 모바일 상단 바와 장 탭
+   ============================================================ */
+
+.gallery-status { margin: -8px 0 14px; font-size: 13.5px; font-weight: 600; color: var(--ink-3); }
+.gallery-empty { text-align: center; }
+.gallery-empty[hidden] { display: none; }
+.gallery-empty p { margin-bottom: 14px; }
+.gallery-empty button {
+  font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  padding: 10px 18px; border-radius: 99px;
+  border: 1px solid var(--key); background: var(--surface); color: var(--key);
+}
+.gallery-empty button:hover { background: var(--lav-soft); }
+
+/* 범위가 붙은 카운터("4장 3/14 · 전체 52/88")가 좁은 화면에서 닫기 버튼을 밀어내지 않게 */
+.lb:focus { outline: none; }
+.lb-count { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  :root { --topbar-h: 52px; }
+
+  /* 상단 바 — 한 줄에 다 들어가게. QR 버튼은 아이콘만 보이고 이름은 화면 낭독기에 남긴다 */
+  .topbar .wrap { gap: 8px; }
+  .topbar-nav { flex-wrap: nowrap; flex: none; gap: 2px; }
+  .topbar-nav a { padding: 7px 7px; }
+  .qr-btn { padding: 8px 9px; margin-left: 4px; }
+  .qr-btn svg { width: 18px; height: 18px; }
+  .qr-btn .qr-label {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+}
+
+/* 장 탭 — 폰·태블릿에서 여러 줄로 쌓이면 고정 영역이 화면의 1/3을 덮는다. 한 줄로 두고 가로로 민다 */
+@media (max-width: 900px) {
+  .tabs {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    gap: 7px; padding: 8px 0; margin-bottom: 14px;
+  }
+  .tab { white-space: nowrap; max-width: none; padding: 8px 14px; line-height: 1.5; }
+  /* 양 끝 흐림 — 더 밀 수 있는 쪽에만 보인다(JS가 more-start/more-end를 붙인다) */
+  .tabs::before, .tabs::after {
+    content: ""; flex: none; width: 32px; position: sticky; z-index: 1;
+    pointer-events: none; opacity: 0; transition: opacity .15s ease;
+  }
+  .tabs::before {
+    left: 0; margin-right: -39px;
+    background: linear-gradient(to left, transparent, var(--surface-2) 85%);
+  }
+  .tabs::after {
+    right: 0; margin-left: -39px;
+    background: linear-gradient(to right, transparent, var(--surface-2) 85%);
+  }
+  .tabs.more-start::before, .tabs.more-end::after { opacity: 1; }
+}
+
+@media print {
+  .search-label, #slideSearch, .gallery-status, .gallery-empty { display: none !important; }
+}
+</style>
+</head>
 <body>
 
 <a class="skip" href="#downloads">자료 받기로 건너뛰기</a>
@@ -586,8 +650,8 @@ footer.foot .fine {
         <a href="https://tigerjk9.github.io/about/" target="_blank" rel="noopener" class="opt">강사 소개</a>
         <a href="#downloads" class="opt">PDF</a>
         <button class="qr-btn" data-qr-open type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3z"/></svg>
-          QR 띄우기
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3z"/></svg>
+          <span class="qr-label">QR 띄우기</span>
         </button>
     </nav>
   </div>
@@ -616,6 +680,7 @@ footer.foot .fine {
         <button type="button" id="qrCopy">주소 복사</button>
         <button type="button" data-qr-open>크게 보기</button>
       </div>
+      <p class="sr-only" id="qrCopyStatus" role="status" aria-live="polite"></p>
     </aside>
   </div>
 </section>
@@ -644,17 +709,17 @@ footer.foot .fine {
       <h2>88쪽 강연 슬라이드</h2>
       <p>화면을 누르면 확대됩니다. 좌우 화살표 키 또는 화면을 좌우로 밀어 넘기고, Esc 키로 닫을 수 있습니다.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="파트 고르기"><button class="tab" type="button" data-part="all" aria-selected="true">전체 88장</button>
-<button class="tab" type="button" data-part="opening" aria-selected="false">들어가며</button>
-<button class="tab" type="button" data-part="chapter1" aria-selected="false">1장 · AI 문해력</button>
-<button class="tab" type="button" data-part="chapter2" aria-selected="false">2장 · 읽기와 쓰기</button>
-<button class="tab" type="button" data-part="chapter3" aria-selected="false">3장 · 학습과학</button>
-<button class="tab" type="button" data-part="chapter4" aria-selected="false">4장 · 디지털 기반 아날로그 수업</button>
-<button class="tab" type="button" data-part="chapter5" aria-selected="false">5장 · 빼기·더하기·곱하기</button>
-<button class="tab" type="button" data-part="chapter6" aria-selected="false">6장 · 에이전트와 주체성</button>
-<button class="tab" type="button" data-part="chapter7" aria-selected="false">7장 · 일상과 가정</button>
-<button class="tab" type="button" data-part="closing" aria-selected="false">마치며</button></div>
-    <div class="research-callout"><a href="research.html">참고자료 7개 이어 읽기 →</a><p>교육 자료와 논문 원문에서 질문·방법·적용 범위를 이어 읽습니다.</p></div><label for="slideSearch" style="display:block;margin:16px 0 8px">슬라이드 제목·장 검색</label><input id="slideSearch" type="search" placeholder="검색어를 입력하세요" style="box-sizing:border-box;width:100%;padding:12px 16px;margin-bottom:20px;border:1px solid #b6accf;border-radius:12px;font:inherit"><div class="grid" id="grid"><figure class="thumb" data-part="opening" data-index="0" data-search="들어가며 AI를 읽는 힘, 인간을 생각하는 시간" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 1 AI를 읽는 힘, 인간을 생각하는 시간 크게 보기"><img src="assets/v10/thumbs/s1.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 1 — AI를 읽는 힘, 인간을 생각하는 시간"><figcaption><span class="num">1</span><span class="cap">AI를 읽는 힘, 인간을 생각하는 시간</span></figcaption></figure>
+    <div class="tabs" role="tablist" aria-label="파트 고르기"><button class="tab" type="button" role="tab" id="tab-all" aria-controls="slidePanel" data-part="all" aria-selected="true" tabindex="0">전체 88장</button>
+<button class="tab" type="button" role="tab" id="tab-opening" aria-controls="slidePanel" data-part="opening" aria-selected="false" tabindex="-1">들어가며</button>
+<button class="tab" type="button" role="tab" id="tab-chapter1" aria-controls="slidePanel" data-part="chapter1" aria-selected="false" tabindex="-1">1장 · AI 문해력</button>
+<button class="tab" type="button" role="tab" id="tab-chapter2" aria-controls="slidePanel" data-part="chapter2" aria-selected="false" tabindex="-1">2장 · 읽기와 쓰기</button>
+<button class="tab" type="button" role="tab" id="tab-chapter3" aria-controls="slidePanel" data-part="chapter3" aria-selected="false" tabindex="-1">3장 · 학습과학</button>
+<button class="tab" type="button" role="tab" id="tab-chapter4" aria-controls="slidePanel" data-part="chapter4" aria-selected="false" tabindex="-1">4장 · 디지털 기반 아날로그 수업</button>
+<button class="tab" type="button" role="tab" id="tab-chapter5" aria-controls="slidePanel" data-part="chapter5" aria-selected="false" tabindex="-1">5장 · 빼기·더하기·곱하기</button>
+<button class="tab" type="button" role="tab" id="tab-chapter6" aria-controls="slidePanel" data-part="chapter6" aria-selected="false" tabindex="-1">6장 · 에이전트와 주체성</button>
+<button class="tab" type="button" role="tab" id="tab-chapter7" aria-controls="slidePanel" data-part="chapter7" aria-selected="false" tabindex="-1">7장 · 일상과 가정</button>
+<button class="tab" type="button" role="tab" id="tab-closing" aria-controls="slidePanel" data-part="closing" aria-selected="false" tabindex="-1">마치며</button></div>
+    <div class="research-callout"><a href="research.html">참고자료 7개 이어 읽기 →</a><p>교육 자료와 논문 원문에서 질문·방법·적용 범위를 이어 읽습니다.</p></div><label class="search-label" for="slideSearch" style="display:block;margin:16px 0 8px">슬라이드 제목·장 검색</label><input id="slideSearch" type="search" placeholder="검색어를 입력하세요" style="box-sizing:border-box;width:100%;padding:12px 16px;margin-bottom:20px;border:1px solid #b6accf;border-radius:12px;font:inherit"><p class="gallery-status" id="slideStatus" role="status" aria-live="polite">전체 슬라이드 88장을 보고 있습니다.</p><div id="slidePanel" role="tabpanel" aria-labelledby="tab-all"><div class="grid" id="grid"><figure class="thumb" data-part="opening" data-index="0" data-search="들어가며 AI를 읽는 힘, 인간을 생각하는 시간" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 1 AI를 읽는 힘, 인간을 생각하는 시간 크게 보기"><img src="assets/v10/thumbs/s1.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 1 — AI를 읽는 힘, 인간을 생각하는 시간"><figcaption><span class="num">1</span><span class="cap">AI를 읽는 힘, 인간을 생각하는 시간</span></figcaption></figure>
 <figure class="thumb" data-part="opening" data-index="1" data-search="들어가며 오늘 함께 걸을 일곱 개의 장" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 2 오늘 함께 걸을 일곱 개의 장 크게 보기"><img src="assets/v10/thumbs/s2.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 2 — 오늘 함께 걸을 일곱 개의 장"><figcaption><span class="num">2</span><span class="cap">오늘 함께 걸을 일곱 개의 장</span></figcaption></figure>
 <figure class="thumb" data-part="opening" data-index="2" data-search="들어가며 책을 다 읽지 못한 날, 독서 모임에 갑니다" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 3 책을 다 읽지 못한 날, 독서 모임에 갑니다 크게 보기"><img src="assets/v10/thumbs/s3.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 3 — 책을 다 읽지 못한 날, 독서 모임에 갑니다"><figcaption><span class="num">3</span><span class="cap">책을 다 읽지 못한 날, 독서 모임에 갑니다</span></figcaption></figure>
 <figure class="thumb" data-part="opening" data-index="3" data-search="들어가며 그런데 마지막 선택을 두고 말이 갈립니다" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 4 그런데 마지막 선택을 두고 말이 갈립니다 크게 보기"><img src="assets/v10/thumbs/s4.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 4 — 그런데 마지막 선택을 두고 말이 갈립니다"><figcaption><span class="num">4</span><span class="cap">그런데 마지막 선택을 두고 말이 갈립니다</span></figcaption></figure>
@@ -742,6 +807,7 @@ footer.foot .fine {
 <figure class="thumb" data-part="closing" data-index="85" data-search="마치며 교체가 아니라 축적입니다" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 86 교체가 아니라 축적입니다 크게 보기"><img src="assets/v10/thumbs/s86.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 86 — 교체가 아니라 축적입니다"><figcaption><span class="num">86</span><span class="cap">교체가 아니라 축적입니다</span></figcaption></figure>
 <figure class="thumb" data-part="closing" data-index="86" data-search="마치며 지금 나는, 누구의 답이 궁금한가?" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 87 지금 나는, 누구의 답이 궁금한가? 크게 보기"><img src="assets/v10/thumbs/s87.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 87 — 지금 나는, 누구의 답이 궁금한가?"><figcaption><span class="num">87</span><span class="cap">지금 나는, 누구의 답이 궁금한가?</span></figcaption></figure>
 <figure class="thumb" data-part="closing" data-index="87" data-search="마치며 AI는 거들 뿐, 생각의 주인은 나입니다" role="button" tabindex="0" style="--pc:#6356A2" aria-label="슬라이드 88 AI는 거들 뿐, 생각의 주인은 나입니다 크게 보기"><img src="assets/v10/thumbs/s88.webp" width="520" height="293" loading="lazy" decoding="async" alt="슬라이드 88 — AI는 거들 뿐, 생각의 주인은 나입니다"><figcaption><span class="num">88</span><span class="cap">AI는 거들 뿐, 생각의 주인은 나입니다</span></figcaption></figure></div>
+    <div class="gallery-empty" id="galleryEmpty" hidden><p id="galleryEmptyMsg"></p><button type="button" id="searchAll">전체에서 찾기</button></div></div>
   </div>
 </section>
 <section class="band" id="downloads">
@@ -794,20 +860,20 @@ footer.foot .fine {
 </footer>
 
 <!-- 라이트박스 -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="슬라이드 크게 보기">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="슬라이드 크게 보기" tabindex="-1">
   <div class="lb-top">
     <span class="lb-count" id="lbCount"></span>
     <span class="lb-title" id="lbTitle"></span>
-    <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+    <button class="lb-close" id="lbClose" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="lb-stage" id="lbStage">
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 슬라이드">‹</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 슬라이드">‹</button>
     <img id="lbImg" alt="">
-    <button class="lb-nav lb-next" id="lbNext" aria-label="다음 슬라이드">›</button>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 슬라이드">›</button>
   </div>
   <div class="lb-foot">
     <a id="lbOpen" href="#" target="_blank" rel="noopener">이미지 새 탭에서 열기</a>
-    <a id="lbPdf" href="#">이 파트 PDF 받기</a>
+    <a id="lbPdf" href="#">교안 PDF 받기 (전체 88쪽 · 4.4MB)</a>
   </div>
 </div>
 
@@ -818,7 +884,7 @@ footer.foot .fine {
     <p>강연이 끝난 뒤에도 슬라이드와 참고자료를 다시 볼 수 있습니다.</p>
     <div class="big" id="qrBig"></div>
     <div class="u" id="qrBigUrl"></div>
-    <button class="close" id="qrFullClose">닫기 (Esc)</button>
+    <button class="close" id="qrFullClose" type="button">닫기 (Esc)</button>
   </div>
 </div>
 
@@ -904,48 +970,139 @@ footer.foot .fine {
   }
 
   var copyBtn = document.getElementById("qrCopy");
+  var copyStatus = document.getElementById("qrCopyStatus");
   if (copyBtn) {
+    var copyLabel = copyBtn.textContent;
+    var copyTimer = null;
+    var copied = function (ok) {
+      copyBtn.textContent = ok ? "복사됨 ✓" : "복사 실패";
+      if (copyStatus) {
+        copyStatus.textContent = "";
+        copyStatus.textContent = ok
+          ? "주소를 복사했습니다."
+          : "주소를 복사하지 못했습니다. QR 아래 주소를 직접 선택해 복사해 주세요.";
+      }
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyBtn.textContent = copyLabel; }, 1600);
+    };
     copyBtn.addEventListener("click", function () {
       var u = currentUrl();
       if (!u) return;
-      var done = function () {
-        var old = copyBtn.textContent;
-        copyBtn.textContent = "복사됨 ✓";
-        setTimeout(function () { copyBtn.textContent = old; }, 1600);
-      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(u).then(done, function () {});
+        navigator.clipboard.writeText(u).then(function () { copied(true); }, function () { copied(false); });
       } else {
         var ta = document.createElement("textarea");
         ta.value = u; document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
         document.body.removeChild(ta);
+        copied(ok);
       }
     });
   }
 
+  /* --------------------------------------------------------
+     대화상자 공통 — 열려 있는 동안 배경을 inert로 막고 Tab을 안에 가둔다.
+     닫으면 연 자리로 포커스를 돌려준다.
+     -------------------------------------------------------- */
+
+  function setBackgroundInert(dialog, on) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === dialog || el.tagName === "SCRIPT") return;
+      if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+    });
+  }
+
+  function trapTab(e, root) {
+    var items = Array.prototype.filter.call(
+      root.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])"),
+      function (el) { return el.getClientRects().length > 0; }
+    );
+    if (!items.length) { e.preventDefault(); return; }
+    var first = items[0], last = items[items.length - 1];
+    var cur = document.activeElement;
+    /* 대화상자 자체(tabindex=-1)에 포커스가 있으면 아직 안의 버튼에 들어가지 않은 상태로 본다 */
+    var inside = root.contains(cur) && cur !== root;
+    if (e.shiftKey && (cur === first || !inside)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (cur === last || !inside)) { e.preventDefault(); first.focus(); }
+  }
+
+  function restoreFocus(el) {
+    if (el && el.focus && document.contains(el)) el.focus();
+  }
+
   /* QR 전체화면 — 강의장 프로젝터에 띄우는 용도 */
   var qrFull = document.getElementById("qrFull");
-  function openQrFull() { qrFull.classList.add("is-open"); document.body.style.overflow = "hidden"; }
-  function closeQrFull() { qrFull.classList.remove("is-open"); document.body.style.overflow = ""; }
+  var qrFullClose = document.getElementById("qrFullClose");
+  var qrReturn = null;
+  function openQrFull() {
+    if (qrFull.classList.contains("is-open")) return;
+    qrReturn = document.activeElement;
+    qrFull.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    qrFullClose.focus();
+    setBackgroundInert(qrFull, true);
+  }
+  function closeQrFull() {
+    if (!qrFull.classList.contains("is-open")) return;
+    qrFull.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setBackgroundInert(qrFull, false);
+    restoreFocus(qrReturn);
+    qrReturn = null;
+  }
   Array.prototype.forEach.call(document.querySelectorAll("[data-qr-open]"), function (b) {
     b.addEventListener("click", openQrFull);
   });
-  document.getElementById("qrFullClose").addEventListener("click", closeQrFull);
+  qrFullClose.addEventListener("click", closeQrFull);
   qrFull.addEventListener("click", function (e) { if (e.target === qrFull) closeQrFull(); });
 
   /* --------------------------------------------------------
-     갤러리 탭
+     갤러리 탭 — role=tab, 선택된 탭만 Tab으로 들어가고 ←/→/Home/End로 옮긴다
      -------------------------------------------------------- */
 
+  var tabList = document.querySelector(".tabs");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var figures = Array.prototype.slice.call(document.querySelectorAll(".thumb"));
   var visible = figures.slice();
+  var panel = document.getElementById("slidePanel");
+  var searchBox = document.getElementById("slideSearch");
+  var statusEl = document.getElementById("slideStatus");
+  var emptyEl = document.getElementById("galleryEmpty");
+  var emptyMsg = document.getElementById("galleryEmptyMsg");
+  var searchAllBtn = document.getElementById("searchAll");
+
+  function partLabel(part) {
+    if (part === "all") return "전체";
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].dataset.part === part) return tabs[i].textContent.trim();
+    }
+    return part;
+  }
+
+  /* 폰에서는 탭이 가로로 밀리므로, 고른 탭이 화면 밖에 있으면 탭 줄만 옆으로 민다.
+     scrollIntoView는 페이지까지 세로로 움직일 수 있어 탭 줄의 scrollLeft만 고친다. */
+  function revealTab(t) {
+    if (tabList.scrollWidth <= tabList.clientWidth) return;
+    var cr = tabList.getBoundingClientRect(), tr = t.getBoundingClientRect();
+    if (tr.left < cr.left + 24) tabList.scrollLeft -= (cr.left + 24 - tr.left);
+    else if (tr.right > cr.right - 24) tabList.scrollLeft += (tr.right - cr.right + 24);
+  }
+
+  function updateTabFade() {
+    var max = tabList.scrollWidth - tabList.clientWidth;
+    tabList.classList.toggle("more-start", max > 0 && tabList.scrollLeft > 2);
+    tabList.classList.toggle("more-end", max > 0 && tabList.scrollLeft < max - 2);
+  }
+  tabList.addEventListener("scroll", updateTabFade, { passive: true });
+  window.addEventListener("resize", updateTabFade);
+  updateTabFade();
 
   var activePart = "all";
   function applyFilter(part) {
     activePart = part;
-    var query = document.getElementById("slideSearch").value.trim().toLowerCase();
+    var raw = searchBox.value.trim();
+    var query = raw.toLowerCase();
     visible = [];
     figures.forEach(function (f) {
       var hit = (part === "all" || f.dataset.part === part) && (!query || f.dataset.search.toLowerCase().includes(query));
@@ -953,15 +1110,57 @@ footer.foot .fine {
       if (hit) visible.push(f);
     });
     tabs.forEach(function (t) {
-      t.setAttribute("aria-selected", String(t.dataset.part === part));
+      var on = t.dataset.part === part;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) { panel.setAttribute("aria-labelledby", t.id); revealTab(t); }
     });
+    updateTabFade();
+
+    var scope = partLabel(part);
+    if (visible.length) {
+      statusEl.textContent = raw
+        ? scope + "에서 ‘" + raw + "’ 검색 결과 " + visible.length + "장을 보고 있습니다."
+        : (part === "all" ? "전체 슬라이드 " : scope + " 슬라이드 ") + visible.length + "장을 보고 있습니다.";
+      emptyEl.hidden = true;
+    } else {
+      statusEl.textContent = scope + "에서 ‘" + raw + "’에 맞는 슬라이드가 없습니다.";
+      emptyMsg.textContent = part === "all"
+        ? "다른 검색어로 찾아보세요."
+        : "다른 검색어를 넣거나, 같은 검색어로 전체 88장에서 찾아보세요.";
+      searchAllBtn.hidden = part === "all";
+      emptyEl.hidden = false;
+    }
   }
 
   tabs.forEach(function (t) {
     t.addEventListener("click", function () { applyFilter(t.dataset.part); });
   });
 
-  document.getElementById("slideSearch").addEventListener("input", function () { applyFilter(activePart); });
+  tabList.addEventListener("keydown", function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = null;
+    if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = tabs.length - 1;
+    if (j === null) return;
+    e.preventDefault();
+    tabs[j].focus({ preventScroll: true });
+    applyFilter(tabs[j].dataset.part);
+  });
+
+  searchBox.addEventListener("input", function () { applyFilter(activePart); });
+
+  /* 특정 장에서 0건이면 같은 검색어로 전체를 다시 찾는다. 버튼이 사라지므로 첫 결과로 포커스를 옮긴다 */
+  searchAllBtn.addEventListener("click", function () {
+    applyFilter("all");
+    restoreFocus(visible[0] || searchBox);
+  });
+
+  /* 뒤로 가기로 돌아오면 브라우저가 검색어를 되살려 둔다 — 화면도 그 검색어에 맞춘다 */
+  if (searchBox.value.trim()) applyFilter("all");
 
   /* 여정 카드 → 그 파트만 걸러 놓고 갤러리로 내려보낸다 */
   Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"), function (card) {
@@ -980,8 +1179,16 @@ footer.foot .fine {
   var lbNext  = document.getElementById("lbNext");
   var lbOpen  = document.getElementById("lbOpen");
   var lbPdf   = document.getElementById("lbPdf");
+  var lbClose = document.getElementById("lbClose");
   var lastFocus = null;
   var cursor = 0;
+
+  /* 장이나 검색으로 좁혀 열었으면 이전/다음이 그 범위 끝에서 멈춘다 — 카운터에 범위를 함께 적는다 */
+  function scopeName() {
+    var name = activePart === "all" ? "" : partLabel(activePart).split(" · ")[0];
+    if (searchBox.value.trim()) name = name ? name + " 검색" : "검색 결과";
+    return name;
+  }
 
   function show(i) {
     if (i < 0 || i >= visible.length) return;
@@ -991,28 +1198,50 @@ footer.foot .fine {
     var s = SLIDES[idx];
     lbImg.src = s.full;
     lbImg.alt = "슬라이드 " + s.n + (s.title ? " — " + s.title : "");
-    lbCount.textContent = s.n + " / " + SLIDES.length;
+    var scope = scopeName();
+    lbCount.textContent = scope
+      ? scope + " " + (i + 1) + "/" + visible.length + " · 전체 " + s.n + "/" + SLIDES.length
+      : s.n + " / " + SLIDES.length;
     lbTitle.textContent = s.title || "";
     lbOpen.href = s.full;
+    var had = document.activeElement;
     lbPrev.disabled = i === 0;
     lbNext.disabled = i === visible.length - 1;
+    /* 누르던 화살표 버튼이 끝에서 꺼지면 포커스가 사라진다 — 반대쪽 버튼(없으면 닫기)으로 옮긴다 */
+    if ((had === lbPrev && lbPrev.disabled) || (had === lbNext && lbNext.disabled)) {
+      var alt = had === lbPrev ? lbNext : lbPrev;
+      (alt.disabled ? lbClose : alt).focus();
+    }
     if (s.pdf) { lbPdf.href = s.pdf; lbPdf.style.display = ""; lbPdf.download = ""; }
     else { lbPdf.style.display = "none"; }
+    /* 넘길 때 기다리지 않도록 앞뒤 슬라이드를 미리 받아 둔다 */
+    [i + 1, i - 1].forEach(function (k) {
+      if (k < 0 || k >= visible.length) return;
+      var pre = new Image();
+      pre.src = SLIDES[parseInt(visible[k].dataset.index, 10)].full;
+    });
   }
 
   function openLb(i) {
+    if (i < 0) return;
     lastFocus = document.activeElement;
     lb.classList.add("is-open");
     document.body.style.overflow = "hidden";
     show(i);
-    document.getElementById("lbClose").focus();
+    /* 첫 포커스는 대화상자 자체에 둔다. 닫기 버튼에 두면 Space(다음 장)가 버튼을 눌러 닫혀 버린다.
+       Tab으로 버튼에 간 뒤에만 Space가 그 버튼을 누르는 키가 된다. */
+    lb.focus();
+    setBackgroundInert(lb, true);
   }
 
   function closeLb() {
+    if (!lb.classList.contains("is-open")) return;
     lb.classList.remove("is-open");
     document.body.style.overflow = "";
+    setBackgroundInert(lb, false);
     lbImg.removeAttribute("src");
-    if (lastFocus) lastFocus.focus();
+    restoreFocus(lastFocus);
+    lastFocus = null;
   }
 
   figures.forEach(function (f) {
@@ -1023,7 +1252,7 @@ footer.foot .fine {
     });
   });
 
-  document.getElementById("lbClose").addEventListener("click", closeLb);
+  lbClose.addEventListener("click", closeLb);
   lbPrev.addEventListener("click", function () { show(cursor - 1); });
   lbNext.addEventListener("click", function () { show(cursor + 1); });
   document.getElementById("lbStage").addEventListener("click", function (e) {
@@ -1045,11 +1274,15 @@ footer.foot .fine {
   document.addEventListener("keydown", function (e) {
     if (qrFull.classList.contains("is-open")) {
       if (e.key === "Escape") closeQrFull();
+      else if (e.key === "Tab") trapTab(e, qrFull);
       return;
     }
     if (lb.classList.contains("is-open")) {
+      /* 버튼·링크에 포커스가 있으면 스페이스는 그 버튼을 누르는 키다 — 가로채지 않는다 */
+      var onControl = e.target && (e.target.tagName === "BUTTON" || e.target.tagName === "A");
       if (e.key === "Escape") closeLb();
-      else if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(cursor + 1); }
+      else if (e.key === "Tab") trapTab(e, lb);
+      else if (e.key === "ArrowRight" || (e.key === " " && !onControl)) { e.preventDefault(); show(cursor + 1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); show(cursor - 1); }
       else if (e.key === "Home") { e.preventDefault(); show(0); }
       else if (e.key === "End") { e.preventDefault(); show(visible.length - 1); }
