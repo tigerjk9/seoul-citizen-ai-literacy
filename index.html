@@ -589,6 +589,7 @@ footer.foot .fine {
 .gallery-empty button:hover { background: var(--lav-soft); }
 
 /* 범위가 붙은 카운터("4장 3/14 · 전체 52/88")가 좁은 화면에서 닫기 버튼을 밀어내지 않게 */
+.lb:focus { outline: none; }
 .lb-count { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (max-width: 720px) {
@@ -859,7 +860,7 @@ footer.foot .fine {
 </footer>
 
 <!-- 라이트박스 -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="슬라이드 크게 보기">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="슬라이드 크게 보기" tabindex="-1">
   <div class="lb-top">
     <span class="lb-count" id="lbCount"></span>
     <span class="lb-title" id="lbTitle"></span>
@@ -872,7 +873,7 @@ footer.foot .fine {
   </div>
   <div class="lb-foot">
     <a id="lbOpen" href="#" target="_blank" rel="noopener">이미지 새 탭에서 열기</a>
-    <a id="lbPdf" href="#">교안 PDF 받기 (전체 88쪽 · 4.2MB)</a>
+    <a id="lbPdf" href="#">교안 PDF 받기 (전체 88쪽 · 4.4MB)</a>
   </div>
 </div>
 
@@ -1020,7 +1021,8 @@ footer.foot .fine {
     if (!items.length) { e.preventDefault(); return; }
     var first = items[0], last = items[items.length - 1];
     var cur = document.activeElement;
-    var inside = root.contains(cur);
+    /* 대화상자 자체(tabindex=-1)에 포커스가 있으면 아직 안의 버튼에 들어가지 않은 상태로 본다 */
+    var inside = root.contains(cur) && cur !== root;
     if (e.shiftKey && (cur === first || !inside)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && (cur === last || !inside)) { e.preventDefault(); first.focus(); }
   }
@@ -1119,7 +1121,7 @@ footer.foot .fine {
     if (visible.length) {
       statusEl.textContent = raw
         ? scope + "에서 ‘" + raw + "’ 검색 결과 " + visible.length + "장을 보고 있습니다."
-        : (part === "all" ? "전체 슬라이드 " : scope + "의 슬라이드 ") + visible.length + "장을 보고 있습니다.";
+        : (part === "all" ? "전체 슬라이드 " : scope + " 슬라이드 ") + visible.length + "장을 보고 있습니다.";
       emptyEl.hidden = true;
     } else {
       statusEl.textContent = scope + "에서 ‘" + raw + "’에 맞는 슬라이드가 없습니다.";
@@ -1226,7 +1228,9 @@ footer.foot .fine {
     lb.classList.add("is-open");
     document.body.style.overflow = "hidden";
     show(i);
-    lbClose.focus();
+    /* 첫 포커스는 대화상자 자체에 둔다. 닫기 버튼에 두면 Space(다음 장)가 버튼을 눌러 닫혀 버린다.
+       Tab으로 버튼에 간 뒤에만 Space가 그 버튼을 누르는 키가 된다. */
+    lb.focus();
     setBackgroundInert(lb, true);
   }
 
